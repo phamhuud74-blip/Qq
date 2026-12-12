@@ -1,0 +1,625 @@
+--[[ FAM LEVEL - BLOX FRUITS | PHAN 1/3
+     World + bang quest theo level + ham CheckQuest ]]
+
+if not game:IsLoaded() then game.Loaded:Wait() end
+
+local plr = game:GetService("Players").LocalPlayer
+repeat task.wait() until plr:FindFirstChild("Data") and plr.Data:FindFirstChild("Level")
+
+WorldIndex = nil
+if game.PlaceId == 2753915549 then WorldIndex = 1
+elseif game.PlaceId == 4442272183 then WorldIndex = 2
+elseif game.PlaceId == 7449423635 then WorldIndex = 3
+else
+    warn("[FamLevel] Khong phai Blox Fruits (PlaceId " .. tostring(game.PlaceId) .. ")")
+    return
+end
+
+local V = Vector3.new
+QuestData = { {}, {}, {} }
+
+function AddQuest(world, minLv, mon, lq, nq, nm, pos, ent)
+    table.insert(QuestData[world], {
+        minLv = minLv, Mon = mon, LevelQuest = lq, NameQuest = nq,
+        NameMon = nm, CF = CFrame.new(pos), Ent = ent,
+    })
+end
+local Q = AddQuest
+
+local E_FISH   = V(61163.85, 11.68, 1819.78)
+local E_GODS   = V(-4607.82, 872.54, -1667.56)
+local E_SHANDA = V(-7894.62, 5547.14, -380.29)
+local E_SHIP   = V(923.21, 126.98, 32852.83)
+local E_FROST  = V(-6508.56, 5000.03, -132.84)
+
+-- Q(world, level tu, ten quai, so quest, ten quest, ten ngan, vi tri NPC, [cua vao])
+-- WORLD 1
+Q(1, 1,   "Bandit [Lv. 5]",                1, "BanditQuest1",   "Bandit",              V(1059.37, 15.45, 1550.42))
+Q(1, 10,  "Monkey [Lv. 14]",               1, "JungleQuest",    "Monkey",              V(-1598.09, 35.55, 153.38))
+Q(1, 15,  "Gorilla [Lv. 20]",              2, "JungleQuest",    "Gorilla",             V(-1598.09, 35.55, 153.38))
+Q(1, 30,  "Pirate [Lv. 35]",               1, "BuggyQuest1",    "Pirate",              V(-1141.07, 4.10, 3831.55))
+Q(1, 40,  "Brute [Lv. 45]",                2, "BuggyQuest1",    "Brute",               V(-1141.07, 4.10, 3831.55))
+Q(1, 60,  "Desert Bandit [Lv. 60]",        1, "DesertQuest",    "Desert Bandit",       V(894.49, 5.14, 4392.43))
+Q(1, 75,  "Desert Officer [Lv. 70]",       2, "DesertQuest",    "Desert Officer",      V(894.49, 5.14, 4392.43))
+Q(1, 90,  "Snow Bandit [Lv. 90]",          1, "SnowQuest",      "Snow Bandit",         V(1389.74, 88.15, -1298.91))
+Q(1, 100, "Snowman [Lv. 100]",             2, "SnowQuest",      "Snowman",             V(1389.74, 88.15, -1298.91))
+Q(1, 120, "Chief Petty Officer [Lv. 120]", 1, "MarineQuest2",   "Chief Petty Officer", V(-5039.59, 27.35, 4324.68))
+Q(1, 150, "Sky Bandit [Lv. 150]",          1, "SkyQuest",       "Sky Bandit",          V(-4839.53, 716.37, -2619.44))
+Q(1, 175, "Dark Master [Lv. 175]",         2, "SkyQuest",       "Dark Master",         V(-4839.53, 716.37, -2619.44))
+Q(1, 190, "Prisoner [Lv. 190]",            1, "PrisonerQuest",  "Prisoner",            V(5308.93, 1.66, 475.12))
+Q(1, 210, "Dangerous Prisoner [Lv. 210]",  2, "PrisonerQuest",  "Dangerous Prisoner",  V(5308.93, 1.66, 475.12))
+Q(1, 250, "Toga Warrior [Lv. 250]",        1, "ColosseumQuest", "Toga Warrior",        V(-1580.05, 6.35, -2986.48))
+Q(1, 275, "Gladiator [Lv. 275]",           2, "ColosseumQuest", "Gladiator",           V(-1580.05, 6.35, -2986.48))
+Q(1, 300, "Military Soldier [Lv. 300]",    1, "MagmaQuest",     "Military Soldier",    V(-5313.37, 10.95, 8515.29))
+Q(1, 325, "Military Spy [Lv. 325]",        2, "MagmaQuest",     "Military Spy",        V(-5313.37, 10.95, 8515.29))
+Q(1, 375, "Fishman Warrior [Lv. 375]",     1, "FishmanQuest",   "Fishman Warrior",     V(61122.65, 18.50, 1569.40), E_FISH)
+Q(1, 400, "Fishman Commando [Lv. 400]",    2, "FishmanQuest",   "Fishman Commando",    V(61122.65, 18.50, 1569.40), E_FISH)
+Q(1, 450, "God's Guard [Lv. 450]",         1, "SkyExp1Quest",   "God's Guard",         V(-4721.89, 843.87, -1949.97), E_GODS)
+Q(1, 475, "Shanda [Lv. 475]",              2, "SkyExp1Quest",   "Shanda",              V(-7859.10, 5544.19, -381.48), E_SHANDA)
+Q(1, 525, "Royal Squad [Lv. 525]",         1, "SkyExp2Quest",   "Royal Squad",         V(-7906.82, 5634.66, -1411.99))
+Q(1, 550, "Royal Soldier [Lv. 550]",       2, "SkyExp2Quest",   "Royal Soldier",       V(-7906.82, 5634.66, -1411.99))
+Q(1, 625, "Galley Pirate [Lv. 625]",       1, "FountainQuest",  "Galley Pirate",       V(5259.82, 37.35, 4050.03))
+Q(1, 650, "Galley Captain [Lv. 650]",      2, "FountainQuest",  "Galley Captain",      V(5259.82, 37.35, 4050.03))
+
+-- WORLD 2
+Q(2, 700,  "Raider [Lv. 700]",             1, "Area1Quest",         "Raider",            V(-429.54, 71.77, 1836.18))
+Q(2, 725,  "Mercenary [Lv. 725]",          2, "Area1Quest",         "Mercenary",         V(-429.54, 71.77, 1836.18))
+Q(2, 775,  "Swan Pirate [Lv. 775]",        1, "Area2Quest",         "Swan Pirate",       V(638.44, 71.77, 918.28))
+Q(2, 800,  "Factory Staff [Lv. 800]",      2, "Area2Quest",         "Factory Staff",     V(632.70, 73.11, 918.67))
+Q(2, 875,  "Marine Lieutenant [Lv. 875]",  1, "MarineQuest3",       "Marine Lieutenant", V(-2440.80, 71.71, -3216.07))
+Q(2, 900,  "Marine Captain [Lv. 900]",     2, "MarineQuest3",       "Marine Captain",    V(-2440.80, 71.71, -3216.07))
+Q(2, 950,  "Zombie [Lv. 950]",             1, "ZombieQuest",        "Zombie",            V(-5497.06, 47.59, -795.24))
+Q(2, 975,  "Vampire [Lv. 975]",            2, "ZombieQuest",        "Vampire",           V(-5497.06, 47.59, -795.24))
+Q(2, 1000, "Snow Trooper [Lv. 1000]",      1, "SnowMountainQuest",  "Snow Trooper",      V(609.86, 400.12, -5372.26))
+Q(2, 1050, "Winter Warrior [Lv. 1050]",    2, "SnowMountainQuest",  "Winter Warrior",    V(609.86, 400.12, -5372.26))
+Q(2, 1100, "Lab Subordinate [Lv. 1100]",   1, "IceSideQuest",       "Lab Subordinate",   V(-6064.07, 15.24, -4902.98))
+Q(2, 1125, "Horned Warrior [Lv. 1125]",    2, "IceSideQuest",       "Horned Warrior",    V(-6064.07, 15.24, -4902.98))
+Q(2, 1175, "Magma Ninja [Lv. 1175]",       1, "FireSideQuest",      "Magma Ninja",       V(-5428.03, 15.06, -5299.43))
+Q(2, 1200, "Lava Pirate [Lv. 1200]",       2, "FireSideQuest",      "Lava Pirate",       V(-5428.03, 15.06, -5299.43))
+Q(2, 1250, "Ship Deckhand [Lv. 1250]",     1, "ShipQuest1",         "Ship Deckhand",     V(1037.80, 125.09, 32911.60), E_SHIP)
+Q(2, 1275, "Ship Engineer [Lv. 1275]",     2, "ShipQuest1",         "Ship Engineer",     V(1037.80, 125.09, 32911.60), E_SHIP)
+Q(2, 1300, "Ship Steward [Lv. 1300]",      1, "ShipQuest2",         "Ship Steward",      V(968.81, 125.09, 33244.13), E_SHIP)
+Q(2, 1325, "Ship Officer [Lv. 1325]",      2, "ShipQuest2",         "Ship Officer",      V(968.81, 125.09, 33244.13), E_SHIP)
+Q(2, 1350, "Arctic Warrior [Lv. 1350]",    1, "FrostQuest",         "Arctic Warrior",    V(5667.66, 26.80, -6486.09), E_FROST)
+Q(2, 1375, "Snow Lurker [Lv. 1375]",       2, "FrostQuest",         "Snow Lurker",       V(5667.66, 26.80, -6486.09))
+Q(2, 1425, "Sea Soldier [Lv. 1425]",       1, "ForgottenQuest",     "Sea Soldier",       V(-3054.44, 235.54, -10142.82))
+Q(2, 1450, "Water Fighter [Lv. 1450]",     2, "ForgottenQuest",     "Water Fighter",     V(-3054.44, 235.54, -10142.82))
+
+-- WORLD 3
+Q(3, 1500, "Pirate Millionaire [Lv. 1500]",  1, "PiratePortQuest",     "Pirate Millionaire",  V(-290.07, 42.90, 5581.59))
+Q(3, 1525, "Pistol Billionaire [Lv. 1525]",  2, "PiratePortQuest",     "Pistol Billionaire",  V(-290.07, 42.90, 5581.59))
+Q(3, 1575, "Dragon Crew Warrior [Lv. 1575]", 1, "AmazonQuest",         "Dragon Crew Warrior", V(5832.84, 51.68, -1101.52))
+Q(3, 1600, "Dragon Crew Archer [Lv. 1600]",  2, "AmazonQuest",         "Dragon Crew Archer",  V(5833.11, 51.60, -1103.07))
+Q(3, 1625, "Female Islander [Lv. 1625]",     1, "AmazonQuest2",        "Female Islander",     V(5446.88, 601.63, 749.46))
+Q(3, 1650, "Giant Islander [Lv. 1650]",      2, "AmazonQuest2",        "Giant Islander",      V(5446.88, 601.63, 749.46))
+Q(3, 1700, "Marine Commodore [Lv. 1700]",    1, "MarineTreeIsland",    "Marine Commodore",    V(2180.54, 27.82, -6741.55))
+Q(3, 1725, "Marine Rear Admiral [Lv. 1725]", 2, "MarineTreeIsland",    "Marine Rear Admiral", V(2179.99, 28.73, -6740.06))
+Q(3, 1775, "Fishman Raider [Lv. 1775]",      1, "DeepForestIsland3",   "Fishman Raider",      V(-10581.66, 330.87, -8761.19))
+Q(3, 1800, "Fishman Captain [Lv. 1800]",     2, "DeepForestIsland3",   "Fishman Captain",     V(-10581.66, 330.87, -8761.19))
+Q(3, 1825, "Forest Pirate [Lv. 1825]",       1, "DeepForestIsland",    "Forest Pirate",       V(-13234.04, 331.49, -7625.40))
+Q(3, 1850, "Mythological Pirate [Lv. 1850]", 2, "DeepForestIsland",    "Mythological Pirate", V(-13234.04, 331.49, -7625.40))
+Q(3, 1900, "Jungle Pirate [Lv. 1900]",       1, "DeepForestIsland2",   "Jungle Pirate",       V(-12680.38, 389.97, -9902.02))
+Q(3, 1925, "Musketeer Pirate [Lv. 1925]",    2, "DeepForestIsland2",   "Musketeer Pirate",    V(-12680.38, 389.97, -9902.02))
+Q(3, 1975, "Reborn Skeleton [Lv. 1975]",     1, "HauntedQuest1",       "Reborn Skeleton",     V(-9479.22, 141.22, 5566.09))
+Q(3, 2000, "Living Zombie [Lv. 2000]",       2, "HauntedQuest1",       "Living Zombie",       V(-9479.22, 141.22, 5566.09))
+Q(3, 2025, "Demonic Soul [Lv. 2025]",        1, "HauntedQuest2",       "Demonic Soul",        V(-9516.99, 172.02, 6078.47))
+Q(3, 2050, "Posessed Mummy [Lv. 2050]",      2, "HauntedQuest2",       "Posessed Mummy",      V(-9516.99, 172.02, 6078.47))
+Q(3, 2075, "Peanut Scout [Lv. 2075]",        1, "NutsIslandQuest",     "Peanut Scout",        V(-2104.39, 38.10, -10194.22))
+Q(3, 2100, "Peanut President [Lv. 2100]",    2, "NutsIslandQuest",     "Peanut President",    V(-2104.39, 38.10, -10194.22))
+Q(3, 2125, "Ice Cream Chef [Lv. 2125]",      1, "IceCreamIslandQuest", "Ice Cream Chef",      V(-820.65, 65.82, -10965.80))
+Q(3, 2150, "Ice Cream Commander [Lv. 2150]", 2, "IceCreamIslandQuest", "Ice Cream Commander", V(-820.65, 65.82, -10965.80))
+Q(3, 2200, "Cookie Crafter [Lv. 2200]",      1, "CakeQuest1",          "Cookie Crafter",      V(-2021.32, 37.80, -12028.73))
+Q(3, 2225, "Cake Guard [Lv. 2225]",          2, "CakeQuest1",          "Cake Guard",          V(-2021.32, 37.80, -12028.73))
+Q(3, 2250, "Baking Staff [Lv. 2250]",        1, "CakeQuest2",          "Baking Staff",        V(-1927.92, 37.80, -12842.54))
+Q(3, 2275, "Head Baker [Lv. 2275]",          2, "CakeQuest2",          "Head Baker",          V(-1927.92, 37.80, -12842.54))
+
+-- Chon quest theo level hien tai
+function CheckQuest()
+    MyLevel = plr.Data.Level.Value
+    local list = QuestData[WorldIndex]
+    local pick = list[1]
+    for _, q in ipairs(list) do
+        if MyLevel >= q.minLv then pick = q else break end
+    end
+    Mon, LevelQuest, NameQuest, NameMon = pick.Mon, pick.LevelQuest, pick.NameQuest, pick.NameMon
+    CFrameQuest, QuestEnt = pick.CF, pick.Ent
+end
+
+print("[FamLevel] Phan 1 OK - chay tiep PHAN 2")
+--[[ FAM LEVEL - BLOX FRUITS | PHAN 2/3
+     Logic fam: nhan quest, danh quai, gom quai, danh nhanh, cong diem ]]
+
+if not CheckQuest then
+    warn("[FamLevel] Hay chay PHAN 1 truoc.")
+    return
+end
+
+local RS           = game:GetService("ReplicatedStorage")
+local TweenService = game:GetService("TweenService")
+local RunService   = game:GetService("RunService")
+local VU           = game:GetService("VirtualUser")
+local plr          = game:GetService("Players").LocalPlayer
+
+_G.AutoFarm     = false
+_G.BringMonster = true
+_G.FastAttack   = true
+_G.AutoSetSpawn = true
+_G.AutoStat     = true
+_G.FamStatus    = "dang tat"
+
+local function setStatus(s) _G.FamStatus = s end
+
+local function getRoot()
+    return plr.Character and plr.Character:FindFirstChild("HumanoidRootPart")
+end
+
+local function alive()
+    local h = plr.Character and plr.Character:FindFirstChild("Humanoid")
+    return h ~= nil and h.Health > 0
+end
+
+local function simRadius()
+    pcall(function() sethiddenproperty(plr, "SimulationRadius", math.huge) end)
+end
+
+function AutoHaki()
+    if plr.Character and not plr.Character:FindFirstChild("HasBuso") then
+        RS.Remotes.CommF_:InvokeServer("Buso")
+    end
+end
+
+function EquipWeapon(name)
+    if name and plr.Character then
+        local tool = plr.Backpack:FindFirstChild(name)
+        local hum = plr.Character:FindFirstChild("Humanoid")
+        if tool and hum then hum:EquipTool(tool) end
+    end
+end
+
+-- bay (tween) / dich chuyen
+local curTween
+function topos(Pos)
+    if not _G.AutoFarm then return end
+    local root = getRoot()
+    local hum = plr.Character and plr.Character:FindFirstChild("Humanoid")
+    if not root or not hum then return end
+    if hum.Sit then hum.Sit = false end
+    if curTween then curTween:Cancel() curTween = nil end
+    local dist = (Pos.Position - root.Position).Magnitude
+    if dist <= 250 then
+        root.CFrame = Pos
+    else
+        curTween = TweenService:Create(root, TweenInfo.new(dist / 200, Enum.EasingStyle.Linear), {CFrame = Pos})
+        curTween:Play()
+    end
+end
+
+function StopTween(target)
+    if not target then
+        if curTween then curTween:Cancel() curTween = nil end
+        local root = getRoot()
+        local bc = root and root:FindFirstChild("BodyClip")
+        if bc then bc:Destroy() end
+    end
+end
+
+-- Chong AFK
+plr.Idled:Connect(function()
+    VU:Button2Down(Vector2.new(0, 0), workspace.CurrentCamera.CFrame)
+    task.wait(1)
+    VU:Button2Up(Vector2.new(0, 0), workspace.CurrentCamera.CFrame)
+end)
+
+-- Giu nguoi tren khong + xuyen vat the khi fam
+task.spawn(function()
+    while task.wait() do
+        pcall(function()
+            if _G.AutoFarm then
+                local root = getRoot()
+                if root and not root:FindFirstChild("BodyClip") then
+                    local bv = Instance.new("BodyVelocity")
+                    bv.Name = "BodyClip"
+                    bv.MaxForce = Vector3.new(100000, 100000, 100000)
+                    bv.Velocity = Vector3.new(0, 0, 0)
+                    bv.Parent = root
+                end
+            end
+        end)
+    end
+end)
+
+RunService.Stepped:Connect(function()
+    if _G.AutoFarm and plr.Character then
+        for _, v in ipairs(plr.Character:GetDescendants()) do
+            if v:IsA("BasePart") then v.CanCollide = false end
+        end
+    end
+end)
+
+-- Dat diem hoi sinh (3 giay/lan)
+task.spawn(function()
+    while task.wait(3) do
+        pcall(function()
+            if _G.AutoSetSpawn and alive() then
+                RS.Remotes.CommF_:InvokeServer("SetSpawnPoint")
+            end
+        end)
+    end
+end)
+
+-- Tu cong diem Melee
+task.spawn(function()
+    while task.wait(2) do
+        if _G.AutoStat then
+            pcall(function()
+                local tries = 0
+                while _G.AutoStat and plr.Data.Points.Value > 0 and tries < 20 do
+                    RS.Remotes.CommF_:InvokeServer("AddPoint", "Melee", math.min(plr.Data.Points.Value, 3))
+                    tries = tries + 1
+                    task.wait(0.2)
+                end
+            end)
+        end
+    end
+end)
+
+-- Danh nhanh
+task.spawn(function()
+    local ok, CF, CameraShakerR = pcall(function()
+        local Module = require(plr.PlayerScripts.CombatFramework)
+        return debug.getupvalues(Module)[2], require(RS.Util.CameraShaker)
+    end)
+    if not ok or not CF then
+        warn("[FamLevel] Khong lay duoc CombatFramework, Danh nhanh se khong hoat dong.")
+        return
+    end
+    while true do
+        if _G.FastAttack then
+            pcall(function()
+                CameraShakerR:Stop()
+                CF.activeController.attacking = false
+                CF.activeController.timeToNextAttack = 0
+                CF.activeController.increment = 3
+                CF.activeController.hitboxMagnitude = 100
+                CF.activeController.blocking = false
+                CF.activeController.timeToNextBlock = 0
+                CF.activeController.focusStart = 0
+                CF.activeController.humanoid.AutoRotate = true
+            end)
+        end
+        task.wait()
+    end
+end)
+
+-- Gom quai
+local BringList = {
+    ["Factory Staff [Lv. 800]"] = true, ["Monkey [Lv. 14]"] = true,
+    ["Dragon Crew Warrior [Lv. 1575]"] = true, ["Dragon Crew Archer [Lv. 1600]"] = true,
+    ["Head Baker [Lv. 2275]"] = true, ["Baking Staff [Lv. 2250]"] = true,
+    ["Cake Guard [Lv. 2225]"] = true,
+}
+
+task.spawn(function()
+    while task.wait() do
+        pcall(function()
+            if _G.BringMonster and _G.AutoFarm and StartMagnet and PosMon then
+                local root = getRoot()
+                if not root then return end
+                local range = BringList[Mon] and 220 or 275
+                for _, v in pairs(workspace.Enemies:GetChildren()) do
+                    local hum = v:FindFirstChild("Humanoid")
+                    local hrp = v:FindFirstChild("HumanoidRootPart")
+                    if v.Name == Mon and hum and hrp and hum.Health > 0
+                        and (hrp.Position - root.Position).Magnitude <= range then
+                        hrp.CFrame = PosMon
+                        hum:ChangeState(14)
+                        hrp.CanCollide = false
+                        if v:FindFirstChild("Head") then v.Head.CanCollide = false end
+                        local an = hum:FindFirstChild("Animator")
+                        if an then an:Destroy() end
+                        simRadius()
+                    end
+                end
+            end
+        end)
+    end
+end)
+
+--------------------------------------------------------------------
+-- VONG LAP FAM LEVEL (co trang thai + bao loi)
+--------------------------------------------------------------------
+local function titleHas(title)
+    if not NameMon then return false end
+    local key = NameMon:sub(1, math.max(3, #NameMon - 2)):lower()
+    return string.find(title:lower(), key, 1, true) ~= nil
+end
+
+task.spawn(function()
+    while task.wait() do
+        if _G.AutoFarm then
+            local ok, err = pcall(function()
+                CheckQuest()
+                local root = getRoot()
+                if not root or not alive() then setStatus("cho hoi sinh") return end
+
+                -- dao dac biet o qua xa -> vao bang requestEntrance
+                if QuestEnt and (CFrameQuest.Position - root.Position).Magnitude > 10000 then
+                    setStatus("vao dao dac biet")
+                    RS.Remotes.CommF_:InvokeServer("requestEntrance", QuestEnt)
+                    task.wait(1)
+                    return
+                end
+
+                local Quest = plr.PlayerGui.Main.Quest
+                local title = Quest.Container.QuestTitle.Title.Text
+
+                -- dang giu quest sai quai -> bo
+                if Quest.Visible and not titleHas(title) then
+                    StartMagnet = false
+                    setStatus("bo quest sai")
+                    RS.Remotes.CommF_:InvokeServer("AbandonQuest")
+                    task.wait(0.5)
+                    return
+                end
+
+                -- chua co quest -> toi NPC nhan
+                if not Quest.Visible then
+                    StartMagnet = false
+                    setStatus("bay toi NPC quest")
+                    repeat
+                        task.wait()
+                        topos(CFrameQuest)
+                        root = getRoot()
+                    until not _G.AutoFarm or not root or (CFrameQuest.Position - root.Position).Magnitude <= 3
+                    if not _G.AutoFarm or not root then return end
+
+                    setStatus("nhan " .. tostring(NameQuest) .. " #" .. tostring(LevelQuest))
+                    task.wait(1.2)
+                    RS.Remotes.CommF_:InvokeServer("StartQuest", NameQuest, LevelQuest)
+                    local t = 0
+                    while not Quest.Visible and t < 3 and _G.AutoFarm do
+                        task.wait(0.2)
+                        t = t + 0.2
+                    end
+                    if not Quest.Visible then setStatus("server khong nhan quest") end
+                    return
+                end
+
+                -- co quest dung -> danh quai
+                local target
+                for _, v in pairs(workspace.Enemies:GetChildren()) do
+                    local hum = v:FindFirstChild("Humanoid")
+                    if v.Name == Mon and hum and hum.Health > 0 and v:FindFirstChild("HumanoidRootPart") then
+                        target = v
+                        break
+                    end
+                end
+
+                if target then
+                    setStatus("danh " .. tostring(Mon))
+                    repeat
+                        task.wait()
+                        EquipWeapon(_G.SelectWeapon)
+                        AutoHaki()
+                        PosMon = target.HumanoidRootPart.CFrame
+                        topos(PosMon * CFrame.new(0, 35, 0))
+                        target.HumanoidRootPart.CanCollide = false
+                        target.Humanoid.WalkSpeed = 0
+                        if target:FindFirstChild("Head") then target.Head.CanCollide = false end
+                        StartMagnet = true
+                        VU:CaptureController()
+                        VU:Button1Down(Vector2.new(1280, 672))
+                    until not _G.AutoFarm or not alive() or target.Humanoid.Health <= 0
+                        or not target.Parent or not Quest.Visible
+                else
+                    StartMagnet = false
+                    setStatus("cho quai: " .. tostring(Mon))
+                    local spawned = RS:FindFirstChild(Mon)
+                    if spawned and spawned:FindFirstChild("HumanoidRootPart") then
+                        topos(spawned.HumanoidRootPart.CFrame * CFrame.new(0, 35, 0))
+                    elseif PosMon then
+                        topos(PosMon * CFrame.new(0, 35, 0))
+                    end
+                end
+            end)
+            if not ok then
+                setStatus("LOI: " .. tostring(err))
+                warn("[FamLevel] " .. tostring(err))
+                task.wait(1)
+            end
+        else
+            setStatus("dang tat")
+        end
+    end
+end)
+
+print("[FamLevel] Phan 2 OK - chay tiep PHAN 3 (menu)")
+--[[ FAM LEVEL - BLOX FRUITS | PHAN 3/3
+     Menu keo tha, vua man hinh dien thoai ]]
+
+if not (CheckQuest and StopTween) then
+    warn("[FamLevel] Hay chay PHAN 1 va PHAN 2 truoc.")
+    return
+end
+
+local UserInputService = game:GetService("UserInputService")
+local plr = game:GetService("Players").LocalPlayer
+local FULL_H = 275
+
+local function guiParent()
+    local ok, p = pcall(function() return gethui and gethui() or game:GetService("CoreGui") end)
+    if ok and p then return p end
+    return plr:WaitForChild("PlayerGui")
+end
+
+local parent = guiParent()
+local old = parent:FindFirstChild("FamLevelGui")
+if old then old:Destroy() end
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "FamLevelGui"
+gui.ResetOnSpawn = false
+gui.Parent = parent
+
+local Main = Instance.new("Frame")
+Main.Size = UDim2.new(0, 230, 0, FULL_H)
+Main.Position = UDim2.new(0, 15, 0, 10)
+Main.BackgroundColor3 = Color3.fromRGB(30, 30, 36)
+Main.BorderSizePixel = 0
+Main.Parent = gui
+Instance.new("UICorner", Main).CornerRadius = UDim.new(0, 8)
+
+local Top = Instance.new("TextLabel")
+Top.Size = UDim2.new(1, 0, 0, 30)
+Top.BackgroundColor3 = Color3.fromRGB(45, 45, 54)
+Top.BorderSizePixel = 0
+Top.Font = Enum.Font.SourceSansBold
+Top.TextSize = 18
+Top.TextColor3 = Color3.fromRGB(255, 255, 255)
+Top.Text = "FAM LEVEL"
+Top.Parent = Main
+Instance.new("UICorner", Top).CornerRadius = UDim.new(0, 8)
+
+local MinBtn = Instance.new("TextButton")
+MinBtn.Size = UDim2.new(0, 30, 0, 30)
+MinBtn.Position = UDim2.new(1, -30, 0, 0)
+MinBtn.BackgroundTransparency = 1
+MinBtn.Font = Enum.Font.SourceSansBold
+MinBtn.TextSize = 22
+MinBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+MinBtn.Text = "-"
+MinBtn.Parent = Top
+
+local Content = Instance.new("Frame")
+Content.Size = UDim2.new(1, 0, 1, -30)
+Content.Position = UDim2.new(0, 0, 0, 30)
+Content.BackgroundTransparency = 1
+Content.Parent = Main
+
+local Layout = Instance.new("UIListLayout", Content)
+Layout.Padding = UDim.new(0, 6)
+Layout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+Instance.new("UIPadding", Content).PaddingTop = UDim.new(0, 8)
+
+-- keo tha
+do
+    local dragging, dragInput, dragStart, startPos
+    Top.InputBegan:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+            dragging = true
+            dragStart = input.Position
+            startPos = Main.Position
+            input.Changed:Connect(function()
+                if input.UserInputState == Enum.UserInputState.End then dragging = false end
+            end)
+        end
+    end)
+    Top.InputChanged:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
+            dragInput = input
+        end
+    end)
+    UserInputService.InputChanged:Connect(function(input)
+        if input == dragInput and dragging then
+            local d = input.Position - dragStart
+            Main.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + d.X, startPos.Y.Scale, startPos.Y.Offset + d.Y)
+        end
+    end)
+end
+
+local minimized = false
+MinBtn.MouseButton1Click:Connect(function()
+    minimized = not minimized
+    Content.Visible = not minimized
+    Main.Size = minimized and UDim2.new(0, 230, 0, 30) or UDim2.new(0, 230, 0, FULL_H)
+    MinBtn.Text = minimized and "+" or "-"
+end)
+
+local function makeButton(text)
+    local b = Instance.new("TextButton")
+    b.Size = UDim2.new(1, -16, 0, 26)
+    b.BorderSizePixel = 0
+    b.Font = Enum.Font.SourceSansBold
+    b.TextSize = 15
+    b.TextColor3 = Color3.fromRGB(255, 255, 255)
+    b.Text = text
+    b.Parent = Content
+    Instance.new("UICorner", b).CornerRadius = UDim.new(0, 6)
+    return b
+end
+
+local function makeToggle(text, flag, onChange)
+    local b = makeButton("")
+    local function refresh()
+        local on = _G[flag]
+        b.Text = text .. ": " .. (on and "BAT" or "TAT")
+        b.BackgroundColor3 = on and Color3.fromRGB(46, 160, 67) or Color3.fromRGB(160, 50, 50)
+    end
+    refresh()
+    b.MouseButton1Click:Connect(function()
+        _G[flag] = not _G[flag]
+        refresh()
+        if onChange then onChange(_G[flag]) end
+    end)
+end
+
+makeToggle("FAM LEVEL", "AutoFarm", function(v) StopTween(v) end)
+makeToggle("GOM QUAI", "BringMonster")
+makeToggle("DANH NHANH", "FastAttack")
+makeToggle("DAT DIEM HOI SINH", "AutoSetSpawn")
+makeToggle("CONG DIEM MELEE", "AutoStat")
+
+-- chon vu khi: bam de doi vu khi tiep theo
+local function weaponList()
+    local list = {}
+    for _, t in ipairs(plr.Backpack:GetChildren()) do
+        if t:IsA("Tool") then table.insert(list, t.Name) end
+    end
+    if plr.Character then
+        for _, t in ipairs(plr.Character:GetChildren()) do
+            if t:IsA("Tool") then table.insert(list, t.Name) end
+        end
+    end
+    return list
+end
+
+local WeaponBtn = makeButton("")
+WeaponBtn.BackgroundColor3 = Color3.fromRGB(60, 90, 160)
+local function refreshWeapon()
+    WeaponBtn.Text = "VU KHI: " .. tostring(_G.SelectWeapon or "chua chon")
+end
+do
+    local l = weaponList()
+    _G.SelectWeapon = l[1]
+    refreshWeapon()
+end
+WeaponBtn.MouseButton1Click:Connect(function()
+    local l = weaponList()
+    if #l == 0 then return end
+    local idx = table.find(l, _G.SelectWeapon) or 0
+    _G.SelectWeapon = l[(idx % #l) + 1]
+    refreshWeapon()
+end)
+
+-- dong trang thai (cho biet script dang o buoc nao / loi gi)
+local Status = Instance.new("TextLabel")
+Status.Size = UDim2.new(1, -16, 0, 36)
+Status.AutomaticSize = Enum.AutomaticSize.Y
+Status.BackgroundTransparency = 1
+Status.Font = Enum.Font.SourceSans
+Status.TextSize = 14
+Status.TextColor3 = Color3.fromRGB(200, 200, 210)
+Status.TextWrapped = true
+Status.Text = ""
+Status.Parent = Content
+
+task.spawn(function()
+    while task.wait(0.5) do
+        pcall(function()
+            CheckQuest()
+            Status.Text = "Lv " .. plr.Data.Level.Value .. " - " .. tostring(NameMon) .. "\n" .. tostring(_G.FamStatus)
+        end)
+    end
+end)
+
+print("[FamLevel] Phan 3 OK - menu da san sang")
